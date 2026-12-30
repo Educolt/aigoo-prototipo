@@ -38,6 +38,7 @@ jobs:
           NEXT_PUBLIC_BASE_PATH: ${{ steps.pages.outputs.base_path }}
           NEXT_PUBLIC_SITE_URL: ${{ steps.pages.outputs.base_url }}
           NEXT_TELEMETRY_DISABLED: "1"
+          NEXT_PUBLIC_SPOT_FOTO: /referencias/display-entrada.webp
 
       - name: Desativar Jekyll
         run: touch out/.nojekyll
