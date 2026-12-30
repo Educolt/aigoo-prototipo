@@ -2,11 +2,11 @@ import { Experience } from "@/components/Experience";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { StoreSection } from "@/components/StoreSection";
-import { VipProvider, VipSection } from "@/components/Vip";
+import { VipSection } from "@/components/Vip";
 
 export default function Home() {
   return (
-    <VipProvider>
+    <>
       <a className="skip-link" href="#conteudo">
         Pular para o conteúdo
       </a>
@@ -18,6 +18,6 @@ export default function Home() {
         <VipSection />
       </main>
       <SiteFooter />
-    </VipProvider>
+    </>
   );
 }

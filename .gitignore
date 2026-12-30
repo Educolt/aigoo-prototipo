@@ -4,3 +4,8 @@ out/
 *.tsbuildinfo
 .DS_Store
 npm-debug.log*
+
+# arquivos recebidos da cliente (não publicar)
+WhatsApp */
+WhatsApp *
+referencias/

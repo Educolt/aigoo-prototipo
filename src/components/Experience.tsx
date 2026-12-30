@@ -5,20 +5,19 @@
 // - a página abre com o logo, "Algo incrível está chegando..." e o botão "Montar meu lámen";
 // - a mesma área vira os 4 passos, com Voltar/Próximo e a tigela sempre à vista;
 // - em "Finalizar", a cena se afasta da tigela e revela a fachada da konbini, com o combo,
-//   o botão de mandar no WhatsApp para quem vai junto e a Lista VIP.
+//   o botão de mandar no WhatsApp para quem vai junto e a Lista VIP (grupo do WhatsApp).
 
 import { useEffect, useRef, useState } from "react";
 import type { RefObject } from "react";
 import { drinks, spices, stepsCopy, toppings } from "@/content";
 import type { DrinkId, SpiceId, StepNumber, ToppingId } from "@/content";
 import { capitalize, comboText, shareMessage } from "@/lib/combo";
-import { whatsappShareUrl } from "@/lib/site";
+import { asset, whatsappShareUrl } from "@/lib/site";
 import { BowlSvg, DrinkIcon, IceIcon, Lightstick, Onigiri, PackArt, PouchDrink, Scene, Storefront, ToppingIcon } from "./art";
 import type { Water } from "./art";
-import { ArrowLeft, ArrowRight, Heart, Heat, Sparkle, WhatsAppIcon } from "./icons";
+import { ArrowLeft, ArrowRight, Heat, WhatsAppIcon } from "./icons";
 import { LoadingBar } from "./LoadingBar";
-import { Logo } from "./Logo";
-import { VipForm } from "./Vip";
+import { VipJoin } from "./Vip";
 
 type Phase = "intro" | StepNumber | "reveal";
 
@@ -141,15 +140,15 @@ function Intro({ onStart }: { onStart: () => void }) {
   return (
     <div className="intro">
       <div className="intro__content">
-        <p className="intro__pill-row">
-          <Sparkle className="spark" />
-          <span className="pill">Jacareí • SP</span>
-          <Sparkle className="spark" />
-        </p>
-        <p className="intro__logo">
-          <span className="sr-only">Aigoo! Asian</span>
-          <Logo size="lg" />
-          <Heart className="intro__heart" />
+        {/* selo oficial enviado pela Aigoo (versão do WhatsApp; trocar pela do e-mail quando chegar) */}
+        <p className="intro__selo">
+          <img
+            src={asset("/brand/aigoo-selo.webp")}
+            alt="Aigoo! Asian, em breve em Jacareí, SP"
+            width={640}
+            height={640}
+            fetchPriority="high"
+          />
         </p>
         <p className="intro__title">
           <span>Algo incrível</span> <span className="lime">está chegando...</span>
@@ -359,8 +358,8 @@ function Reveal({ pack, tops, drink, sorvete, combo, headingRef, onRestart }: Re
         </a>
         <div className="reveal__vip">
           <h3 className="reveal__vip-title">Lista VIP da inauguração</h3>
-          <p>Os primeiros clientes vão ganhar surpresa. Deixe seu WhatsApp e saiba a data antes de todo mundo.</p>
-          <VipForm idPrefix="revelacao" compact />
+          <p>Os primeiros clientes vão ganhar surpresa. Entre no grupo VIP do WhatsApp e saiba a data antes de todo mundo.</p>
+          <VipJoin />
         </div>
         <div className="reveal__links">
           <button type="button" className="link-btn" onClick={onRestart}>

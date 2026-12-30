@@ -432,30 +432,11 @@ h3 {
   text-align: center;
 }
 
-.intro__pill-row {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.spark {
-  width: 16px;
-  height: 16px;
-  color: #fff;
-}
-
-.intro__logo {
-  position: relative;
-  display: inline-flex;
-}
-
-.intro__heart {
-  position: absolute;
-  top: -0.2em;
-  right: -0.9em;
-  width: 24px;
-  height: 24px;
-  color: var(--lavanda);
+/* selo oficial da Aigoo (recortado em círculo, fundo transparente) */
+.intro__selo img {
+  width: clamp(200px, 56vw, 300px);
+  height: auto;
+  filter: drop-shadow(0 8px 0 rgba(42, 13, 110, 0.35));
 }
 
 .intro__title {
@@ -1045,7 +1026,7 @@ h3 {
 .storefront {
   width: 100%;
   height: auto;
-  transform-origin: 31% 64%;
+  transform-origin: 27.9% 64%;
   animation: afastar 1.5s cubic-bezier(0.22, 0.7, 0.2, 1) both;
 }
 
@@ -1222,8 +1203,57 @@ h3 {
   }
 }
 
+/* spot de foto: moldura limão como nos slides do carrossel */
+.spot {
+  display: grid;
+  grid-template-columns: minmax(96px, 116px) minmax(0, 1fr);
+  align-items: center;
+  gap: 18px;
+  max-width: 780px;
+  margin: 40px auto 0;
+  padding: 20px 20px 14px;
+  border: 2.5px solid var(--lime);
+  border-radius: 28px;
+  background: rgba(42, 13, 110, 0.25);
+}
+
+.spot__idol {
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 6px 0 rgba(42, 13, 110, 0.35));
+}
+
+.spot__text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.spot__title {
+  font-size: clamp(1.3rem, 4.2vw, 2.1rem);
+}
+
+.spot__lead {
+  color: var(--texto-suave);
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+
+.spot__lead a {
+  color: var(--lime);
+}
+
+@media (min-width: 720px) {
+  .spot {
+    grid-template-columns: 170px minmax(0, 1fr);
+    gap: 40px;
+    padding: 28px 40px 18px;
+  }
+}
+
 .loja__where {
-  margin-top: 36px;
+  margin-top: 28px;
   color: var(--texto-suave);
   font-weight: 700;
   text-align: center;
@@ -1292,85 +1322,60 @@ h3 {
   }
 }
 
-.field {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  margin-bottom: 16px;
+.vip__card {
   color: var(--ink);
+  text-align: center;
 }
 
-.field label {
-  font-family: var(--font-display), sans-serif;
+.vip__card-icon {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  margin: 0 auto 12px;
+  border: 3px solid var(--ink);
+  border-radius: 999px;
+  background: var(--lime);
+  box-shadow: 0 4px 0 var(--ink);
+}
+
+.vip__card-icon svg {
+  width: 34px;
+  height: 34px;
+}
+
+.vip__card-title {
+  margin-bottom: 6px;
+  font-size: 1.5rem;
+}
+
+.vip__card-text {
+  margin-bottom: 18px;
+  color: #4b2e8f;
   font-weight: 600;
 }
 
-.field input {
-  min-height: 52px;
-  padding: 0.65em 1em;
-  border: 2.5px solid var(--ink);
-  border-radius: 16px;
-  background: var(--lavanda-clara);
-  color: var(--ink);
-  font: inherit;
-}
-
-.field input::placeholder {
-  color: #7a62b8;
-}
-
-.field input:focus-visible {
-  outline: 3px solid var(--roxo);
-  outline-offset: 2px;
-  background: #fff;
-}
-
-.field input[aria-invalid="true"] {
-  border-color: #b3261e;
-}
-
-.field__error {
-  color: #b3261e;
-  font-size: 0.92rem;
-  font-weight: 700;
-}
-
-.vip-form__consent {
-  margin-top: 12px;
-  color: #4b2e8f;
-  font-size: 0.85rem;
-  text-align: center;
-}
-
-.vip-form--compact .field {
-  margin-bottom: 12px;
-}
-
-.vip-form--compact .field input {
-  min-height: 48px;
-}
-
-.vip-done {
+/* botão do grupo VIP no WhatsApp */
+.vip-join {
   display: flex;
   flex-direction: column;
-  align-items: center;
   gap: 10px;
-  color: var(--ink);
+  width: 100%;
+}
+
+.vip-join__note {
+  min-height: 1.4em;
+  color: #4b2e8f;
+  font-size: 0.88rem;
   text-align: center;
 }
 
-.vip-done__title {
-  font-family: var(--font-display), sans-serif;
-  font-weight: 700;
-  font-size: 1.6rem;
-}
-
-.vip-done__proto {
+.vip-join__proto {
+  display: inline-block;
   padding: 0.35em 0.9em;
-  border-radius: 999px;
+  border-radius: 14px;
   background: var(--lavanda-clara);
   color: var(--roxo);
-  font-size: 0.85rem;
   font-weight: 700;
 }
 
@@ -1439,6 +1444,13 @@ h3 {
 
 .svg-label--sm {
   font-size: 8.5px;
+}
+
+.svg-bubble {
+  fill: var(--ink);
+  font-family: var(--font-display), sans-serif;
+  font-weight: 600;
+  font-size: 9px;
 }
 
 .svg-logo {
@@ -1580,6 +1592,93 @@ h3 {
   50% {
     opacity: 0.5;
     transform: translateY(-4px);
+  }
+}
+
+/* ---------- Loading da página (só na 1ª visita da sessão) ---------- */
+
+.page-loader {
+  display: none;
+}
+
+/* o script do layout põe data-loader="on" antes da primeira pintura */
+html[data-loader] .page-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background-color: var(--roxo);
+  background-image:
+    linear-gradient(var(--grade) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grade) 1px, transparent 1px);
+  background-size: 44px 44px;
+  background-position: center top;
+  /* trava de segurança: se o JavaScript falhar, a tela some sozinha */
+  animation: loader-seguranca 0.4s ease 4s forwards;
+}
+
+html[data-loader="leaving"] .page-loader {
+  opacity: 0;
+  transition: opacity 0.45s ease;
+}
+
+html[data-loader="on"] body {
+  overflow: hidden;
+}
+
+/* a barra "85%" da entrada só começa a encher quando o loading sai */
+html[data-loader="on"] .loading__fill {
+  animation-play-state: paused;
+}
+
+.page-loader__box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 22px;
+  width: min(100%, 360px);
+}
+
+.page-loader__selo {
+  width: clamp(170px, 46vw, 240px);
+  height: auto;
+  filter: drop-shadow(0 8px 0 rgba(42, 13, 110, 0.35));
+}
+
+.page-loader__track {
+  width: 100%;
+  height: 32px;
+  padding: 4px;
+  border: 3px solid #fff;
+  border-radius: var(--raio-pill);
+  background: rgba(32, 8, 92, 0.5);
+  box-shadow:
+    0 0 0 5px rgba(255, 255, 255, 0.12),
+    0 0 28px rgba(166, 228, 67, 0.35);
+}
+
+.page-loader__fill {
+  height: 100%;
+  border-radius: var(--raio-pill);
+  background: linear-gradient(90deg, #92d639, #bdf266);
+  box-shadow: inset 0 3px 0 rgba(255, 255, 255, 0.35);
+}
+
+.page-loader__label {
+  color: var(--lime);
+  font-family: var(--font-display), sans-serif;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes loader-seguranca {
+  to {
+    opacity: 0;
+    visibility: hidden;
   }
 }
 

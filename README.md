@@ -16,14 +16,19 @@ Por que isso ajuda a Aigoo agora (pré-inauguração, perfil novo):
 
 ## O fluxo
 
-1. **Entrada**: logo, "Algo incrível está chegando..." e a barra "85% carregando..." do post de 27/12, que enche uma vez ao abrir a página. Botão "Montar meu lámen" e o link "Só quero ver a loja".
+0. **Loading** (só na 1ª visita da sessão): tela roxa com o selo e a barra "carregando..." enchendo de 0 a 100% enquanto a página carrega (1 a 2,5 s); em 100% some com um fade. Quem recarrega, volta na mesma sessão, está sem JavaScript ou com movimento reduzido entra direto. Se algo falhar, uma trava em CSS esconde a tela depois de 4 s.
+1. **Entrada**: selo oficial da marca, "Algo incrível está chegando..." e a barra "85% carregando..." do post de 27/12, que enche uma vez quando a página aparece. Botão "Montar meu lámen" e o link "Só quero ver a loja".
 2. **Passo 1**: escolher um pacote na prateleira (Suave, Médio, Picante, Ultra picante). O bloco de lámen cai na tigela com o sachê na cor do pacote.
 3. **Passo 2**: "Colocar água quente". A estação de água aparece, a água cai, o caldo sobe na cor da picância e sai vapor.
 4. **Passo 3**: toppings (ovo, queijo, cebolinha, kimchi, milho, alga), que caem na tigela.
 5. **Passo 4**: bebida (pouch drink com gelo, refri asiático ou nenhuma) e sorvete asiático, que aparecem ao lado da tigela.
-6. **Revelação**: zoom-out da tigela para a fachada ilustrada da konbini; combo por escrito, botão de mandar no WhatsApp (o app pede o contato) e Lista VIP.
+6. **Revelação**: zoom-out da tigela para a fachada ilustrada da konbini, com o display em tamanho real do idol na calçada ao lado da porta e o balão "Te espero na entrada! 📸"; combo por escrito, botão de mandar no WhatsApp (o app pede o contato) e Lista VIP.
 
-Abaixo da experiência: o que vai ter na loja, a Lista VIP (lime) e o rodapé com o Instagram. Os dois formulários da Lista VIP compartilham o estado: entrou em um, os dois mostram a confirmação.
+Abaixo da experiência: o que vai ter na loja, o bloco "Spot pra foto" (o idol grande + "Tire sua foto com o display em tamanho real na entrada e marque @aigooasian"), a Lista VIP (limão) e o rodapé com o Instagram.
+
+O idol é um personagem genérico no estilo kawaii dos adesivos (rostinho de pontinhos, camiseta roxa com o selinho, copo de lámen e coração de dedo), desenhado em `src/components/art.tsx` (`IdolGroup`). Não tem traço, tatuagem nem roupa de nenhuma pessoa real.
+
+**Lista VIP = grupo do WhatsApp** (pedido da Paula, 30/12/2026): o botão "Entrar no grupo VIP" abre o link de convite do grupo da Aigoo. Não tem formulário nem servidor. Enquanto `vipGroupUrl` (em `src/lib/site.ts`) estiver vazio, o botão mostra um aviso de protótipo na própria página.
 
 Interação confirmada com a Code.Base em 30/12/2026: cabeçalho no topo que rola junto com a página (sem fixar, sem auto-hide), sem modais. Tudo respeita `prefers-reduced-motion` (as animações vão direto ao estado final).
 
@@ -46,11 +51,12 @@ A página sai com `noindex` (fora do Google) enquanto for protótipo com a marca
 
 ## Antes de virar o site da Aigoo
 
-- **Logo**: recriado em texto (Fredoka + Jua). Trocar pelo vetor oficial.
+- **Logo**: o selo oficial em `public/brand/aigoo-selo.webp` (e na prévia `public/og.jpg`) veio da versão do WhatsApp, comprimida. Trocar pelo arquivo do e-mail. O logo pequeno do cabeçalho, do rodapé e do letreiro segue recriado em texto (Fredoka + Jua).
 - **Cardápio**: picâncias, toppings e bebidas são ilustrativos (`src/content.ts`). Entram os itens reais, e dá para trocar os desenhos dos pacotes por fotos dos produtos.
-- **Lista VIP**: hoje não envia nada. Ligar o `onSubmit` de `src/components/Vip.tsx` a um destino (planilha, banco ou WhatsApp da loja) e incluir política de privacidade (LGPD).
+- **Grupo VIP**: colar o link de convite em `vipGroupUrl`. Num grupo, os participantes veem o número uns dos outros e o limite é de 1.024 pessoas; vale a Aigoo deixar só administradores mandando mensagem.
+- **Display na entrada**: o site mostra um idol genérico de propósito. A foto do display com o artista não é usada, porque passaria a ideia de endosso e esbarra em direito de imagem.
 - **Dados da loja**: endereço, data de inauguração, horário e WhatsApp ainda não foram divulgados. Nada disso foi inventado.
-- **Compartilhamento**: criar a imagem de Open Graph (prévia no WhatsApp) e trocar o link da mensagem do combo pelo endereço do site.
+- **Compartilhamento**: trocar o link da mensagem do combo pelo endereço do site quando ele tiver domínio próprio.
 - **Rodapé e `noindex`**: tirar "Protótipo de apresentação" e liberar a indexação em `src/app/layout.tsx`.
 
 ## Créditos

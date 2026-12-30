@@ -1,8 +1,14 @@
 import { konbini } from "@/content";
-import { Art } from "./art";
-import { Pin } from "./icons";
+import { asset, site } from "@/lib/site";
+import { Art, Idol } from "./art";
+import { CameraIcon, Pin } from "./icons";
 
-/** O que vai ter na loja (legendas dos posts de 27 e 29/12/2026). */
+// Prévia local com a foto do display que a cliente mandou. O arquivo fica em public/referencias/
+// (fora do git) e só aparece quando NEXT_PUBLIC_SPOT_FOTO é definido no build local.
+// O build do GitHub Pages não define a variável e mostra o desenho.
+const spotPhoto = process.env.NEXT_PUBLIC_SPOT_FOTO;
+
+/** O que vai ter na loja (legendas dos posts de 27 e 29/12/2026) e o spot de foto da entrada. */
 export function StoreSection() {
   return (
     <section className="section loja" id="loja" aria-labelledby="loja-title">
@@ -23,6 +29,36 @@ export function StoreSection() {
             </li>
           ))}
         </ul>
+
+        {/* spot de foto: o display em tamanho real da entrada (idol genérico, sem a foto do artista) */}
+        <div className="spot">
+          {spotPhoto ? (
+            <img
+              className="spot__idol"
+              src={asset(spotPhoto)}
+              alt="Display em tamanho real na entrada da Aigoo"
+              width={560}
+              height={1384}
+              loading="lazy"
+            />
+          ) : (
+            <Idol className="spot__idol" />
+          )}
+          <div className="spot__text">
+            <p className="pill">
+              <CameraIcon /> Spot pra foto
+            </p>
+            <h3 className="spot__title">Tire sua foto com o display em tamanho real na entrada</h3>
+            <p className="spot__lead">
+              E marque{" "}
+              <a href={site.instagramUrl} target="_blank" rel="noopener noreferrer">
+                {site.instagramHandle}
+              </a>{" "}
+              <span aria-hidden="true">💜</span>
+            </p>
+          </div>
+        </div>
+
         <p className="loja__where">
           <Pin className="loja__pin" />
           Em breve em Jacareí • SP. Endereço e data da inauguração saem no Instagram.

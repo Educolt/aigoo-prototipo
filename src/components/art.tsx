@@ -547,22 +547,131 @@ type StorefrontProps = {
 
 const SHELF_COLORS = [C.lime, "#FF5A4E", "#FFF3CF", "#FFB45C", "#2A0D6E", C.white];
 
-/** Fachada ilustrada com o lámen do visitante no balcão (em x≈112, y≈192: origem do zoom). */
+/**
+ * Idol genérico em display de papelão (o spot de foto da entrada), no estilo kawaii dos adesivos:
+ * rostinho de pontinhos, camiseta roxa com o selinho limão, copo de lámen numa mão e coração
+ * de dedo na outra. É de propósito um personagem genérico: sem tatuagem, piercing, corrente ou
+ * qualquer traço de uma pessoa real. Coordenadas 0–100 × 0–220 (base em y ≈ 209).
+ */
+function IdolGroup() {
+  const skin = "#F6D8BF";
+  const hair = "#1E1433";
+  const blush = "#FF9EC7";
+  const torso = "M36 63h28l14 7 6 16-10 4-5-9v37H31V81l-5 9-10-4 6-16z";
+  const pants = "M31 118h38l-2 78H53l-3-56-3 56H33z";
+  const cup = "M2 28h24l-3 27H5z";
+  const armUp = "M19 84 13 60";
+  const armHeart = "M79 89q4 13-13 11";
+  // a mesma silhueta em duas camadas: contorno escuro e a placa branca do display
+  const board = (color: string, width: number) => (
+    <g stroke={color} strokeWidth={width} strokeLinejoin="round" strokeLinecap="round" fill={color}>
+      <circle cx="50" cy="40" r="22" />
+      <path d={cup} />
+      <path d={armUp} fill="none" />
+      <path d={armHeart} fill="none" />
+      <path d={torso} />
+      <path d={pants} />
+      <ellipse cx="40" cy="200" rx="11" ry="6" />
+      <ellipse cx="60" cy="200" rx="11" ry="6" />
+    </g>
+  );
+  return (
+    <g>
+      <ellipse cx="50" cy="209" rx="36" ry="6" fill={C.white} stroke={C.ink} strokeWidth={1.8} />
+      {board(C.ink, 14)}
+      {board(C.white, 10)}
+
+      {/* braço levantado (atrás da manga) */}
+      <path d={armUp} stroke={C.ink} strokeWidth={8.4} strokeLinecap="round" />
+      <path d={armUp} stroke={skin} strokeWidth={6} strokeLinecap="round" />
+
+      {/* calça cargo e tênis */}
+      <path d={pants} fill="#241B3B" stroke={C.ink} strokeWidth={1.6} strokeLinejoin="round" />
+      <g stroke="#4A3E73" strokeWidth={1.3} fill="none">
+        <rect x="34.5" y="148" width="8" height="12" rx="1.5" />
+        <rect x="57.5" y="148" width="8" height="12" rx="1.5" />
+      </g>
+      <g fill={C.white} stroke={C.ink} strokeWidth={1.6}>
+        <ellipse cx="40" cy="200" rx="11" ry="6" />
+        <ellipse cx="60" cy="200" rx="11" ry="6" />
+      </g>
+      <path d="M33 199q7-3 14 0M53 199q7-3 14 0" stroke={C.lime} strokeWidth={1.8} strokeLinecap="round" />
+
+      {/* pescoço, camiseta e selinho */}
+      <rect x="45" y="57" width="10" height="9" fill={skin} stroke={C.ink} strokeWidth={1.2} />
+      <path d={torso} fill="#7B3FF2" stroke={C.ink} strokeWidth={1.6} strokeLinejoin="round" />
+      <path d="M44 63l6 6.5 6-6.5" fill={skin} stroke={C.ink} strokeWidth={1.4} strokeLinejoin="round" />
+      <circle cx="59.5" cy="80" r="4.6" fill={C.lime} stroke={C.white} strokeWidth={1.4} />
+      <path d="M59.5 77.4v3.2M59.5 82.4v.1" stroke={C.ink} strokeWidth={1.3} strokeLinecap="round" />
+
+      {/* braço do coração de dedo */}
+      <path d={armHeart} stroke={C.ink} strokeWidth={8.4} strokeLinecap="round" fill="none" />
+      <path d={armHeart} stroke={skin} strokeWidth={6} strokeLinecap="round" fill="none" />
+      <circle cx="65.5" cy="100" r="4.6" fill={skin} stroke={C.ink} strokeWidth={1.3} />
+      <path d={heartPath(69, 91, 8)} fill="#FF7EB6" stroke={C.ink} strokeWidth={0.9} />
+
+      {/* cabeça: orelhas, rosto kawaii e cabelo com franja */}
+      <circle cx="28.5" cy="45" r="4" fill={skin} stroke={C.ink} strokeWidth={1.4} />
+      <circle cx="71.5" cy="45" r="4" fill={skin} stroke={C.ink} strokeWidth={1.4} />
+      <circle cx="50" cy="40" r="22" fill={skin} stroke={C.ink} strokeWidth={1.8} />
+      <path
+        d="M28 46C26 26 37 15 50 15C64 15 75 26 72 46C70 38 66 33 60 31C58 35 54 37 48 37C51 34 51 32 50 30C45 33 39 34 34 33C31 36 29 41 28 46Z"
+        fill={hair}
+        stroke={C.ink}
+        strokeWidth={1.4}
+        strokeLinejoin="round"
+      />
+      <circle cx="42" cy="47" r="2.8" fill={C.ink} />
+      <circle cx="58" cy="47" r="2.8" fill={C.ink} />
+      <circle cx="43" cy="46" r="0.9" fill={C.white} />
+      <circle cx="59" cy="46" r="0.9" fill={C.white} />
+      <path d="M45.5 53.5q4.5 4 9 0" stroke={C.ink} strokeWidth={1.8} strokeLinecap="round" />
+      <ellipse cx="36.5" cy="52.5" rx="4" ry="2.3" fill={blush} />
+      <ellipse cx="63.5" cy="52.5" rx="4" ry="2.3" fill={blush} />
+
+      {/* copo de lámen com hashi, seguro pela mão */}
+      <path d="M9 28 13 15M15 28 20 14" stroke={C.ink} strokeWidth={3.4} strokeLinecap="round" />
+      <path d="M9 28 13 15M15 28 20 14" stroke={C.wood} strokeWidth={1.8} strokeLinecap="round" />
+      <path d="M5 27q2.5-3 5 0t5 0 5 0" stroke={C.noodle} strokeWidth={2.2} strokeLinecap="round" />
+      <path d={cup} fill={C.lime} stroke={C.ink} strokeWidth={1.6} strokeLinejoin="round" />
+      <path d="M3.4 35h21.2" stroke={C.ink} strokeWidth={1.2} />
+      <circle cx="14" cy="44" r="5.2" fill={C.white} stroke={C.ink} strokeWidth={1.2} />
+      <path d="M14 41.4v3.4M14 46.6v.1" stroke={C.roxo} strokeWidth={1.4} strokeLinecap="round" />
+      <circle cx="13.5" cy="58" r="5.2" fill={skin} stroke={C.ink} strokeWidth={1.3} />
+
+      {/* brilhos e coração soltos, como adesivos */}
+      <path d={heartPath(89, 60, 12)} fill={C.lav} stroke={C.ink} strokeWidth={1} />
+      <SparklePath x={88} y={30} r={6.5} fill={C.lime} />
+      <SparklePath x={8} y={100} r={4.5} fill={C.lime} />
+    </g>
+  );
+}
+
+/** O idol do spot de foto como imagem avulsa (tela de entrada e seção da loja). */
+export function Idol({ className }: { className?: string }) {
+  return (
+    <Svg className={className} viewBox="0 0 100 220">
+      <IdolGroup />
+    </Svg>
+  );
+}
+
+/** Fachada ilustrada com o lámen do visitante no balcão (em x≈112, y≈192 de 400×300: origem do zoom). */
 export function Storefront({ pack, toppings, drink, sorvete }: StorefrontProps) {
   const stripes = Array.from({ length: 8 }, (_, i) => 36 + i * 25.5);
   return (
     <svg
       className="storefront"
-      viewBox="0 0 360 300"
+      viewBox="0 0 400 300"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
       role="img"
-      aria-label="Fachada ilustrada da Aigoo! Asian, com o seu lámen no balcão da vitrine"
+      aria-label="Fachada ilustrada da Aigoo! Asian, com o seu lámen no balcão da vitrine e o display em tamanho real ao lado da porta"
     >
       {/* calçada */}
-      <rect x="0" y="268" width="360" height="32" fill="#5216C6" />
+      <rect x="0" y="268" width="400" height="32" fill="#5216C6" />
       <path d="M44 268v32M104 268v32M164 268v32M224 268v32M284 268v32M344 268v32" stroke="#4510B0" strokeWidth={2} />
-      <path d="M0 268h360" stroke={C.ink} strokeWidth={3} />
+      <path d="M0 268h400" stroke={C.ink} strokeWidth={3} />
 
       {/* prédio, platibanda e toldo listrado */}
       <rect x="24" y="52" width="312" height="216" fill={C.white} {...ink} />
@@ -645,6 +754,26 @@ export function Storefront({ pack, toppings, drink, sorvete }: StorefrontProps) 
       <circle cx="288" cy="80" r="15" fill={C.lav} {...ink2} />
       <path d={heartPath(288, 80.5, 15)} fill={C.white} stroke={C.ink} strokeWidth={1.6} />
 
+      {/* spot de foto na entrada: display em tamanho real do idol genérico, na calçada ao lado da porta */}
+      <g transform="translate(331 134) scale(0.68)">
+        <IdolGroup />
+      </g>
+      <g transform="translate(310 92)">
+        <path
+          d="M8 0h72a8 8 0 0 1 8 8v18a8 8 0 0 1-8 8H54l-6 7-2-7H8a8 8 0 0 1-8-8V8a8 8 0 0 1 8-8z"
+          fill={C.white}
+          stroke={C.ink}
+          strokeWidth={2}
+          strokeLinejoin="round"
+        />
+        <text x="44" y="14.5" textAnchor="middle" className="svg-bubble">
+          Te espero
+        </text>
+        <text x="44" y="27" textAnchor="middle" className="svg-bubble">
+          na entrada! 📸
+        </text>
+      </g>
+
       {/* letreiro */}
       <rect x="100" y="4" width="160" height="56" rx="14" fill={C.roxo} {...ink} />
       <text x="180" y="37" textAnchor="middle" className="svg-logo">
@@ -661,7 +790,6 @@ export function Storefront({ pack, toppings, drink, sorvete }: StorefrontProps) 
       <SparklePath x={78} y={20} r={9} fill={C.lime} />
       <SparklePath x={286} y={22} r={7} fill={C.white} />
       <SparklePath x={12} y={92} r={6} fill={C.white} />
-      <SparklePath x={350} y={128} r={6} fill={C.lime} />
     </svg>
   );
 }
